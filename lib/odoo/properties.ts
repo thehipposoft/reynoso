@@ -154,7 +154,7 @@ function mapPropiedad(raw: any, fotos: OdooPropiedadFoto[]): OdooPropiedad {
     fotoPortada: raw[ODOO_FIELDS.FOTO_PORTADA] ? `/api/property-cover/${raw.id}${WATERMARK_QUERY}` : null,
     fotos,
     responsableNombre: mapMany2One(raw[ODOO_FIELDS.RESPONSABLE]),
-    agente: responsableId !== null ? getAgentePorOdooId(responsableId) : null,
+    agente: getAgentePorOdooId(responsableId),
   };
 }
 

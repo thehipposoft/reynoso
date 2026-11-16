@@ -33,7 +33,7 @@ export const SinglePropiedad = ({ propiedad }: Props) => {
     `Hola estoy interesado en la siguiente propiedad:\n\n` +
     `Nombre: ${propiedad.nombre}\n` +
     `Link propiedad: ${urlPropiedad}\n` +
-    `Agente: ${propiedad.agente?.nombre ?? ""}`;
+    `Agente: ${propiedad.agente.nombre}`;
 
   const stats: StatProps[] = [
     propiedad.ambientes && { label: "Ambientes", value: propiedad.ambientes },
@@ -113,32 +113,36 @@ export const SinglePropiedad = ({ propiedad }: Props) => {
 
       {/* 7. Agente */}
       <div className="mt-6 w-fit">
-        {propiedad.agente?.fotoUrl && (
-          <div className="flex items-center gap-4">
-            <div className="relative h-28 w-28 shrink-0">
+        <div className="flex items-center gap-4">
+          <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full shadow-md">
+            {propiedad.agente.fotoUrl ? (
               <Image
                 src={propiedad.agente.fotoUrl}
                 alt={propiedad.agente.nombre}
                 fill
                 sizes="80px"
-                className="rounded-full object-cover object-top shadow-md"
+                className="object-cover object-top"
               />
-            </div>
-            <div className="flex flex-col">
-              <p className="text-[10px] font-bold uppercase leading-0 tracking-widest text-on-surface-variant">Agente</p>
-              <p className="text-lg font-bold text-on-surface">{propiedad.agente.nombre}</p>
-              <Link
-                href={`https://wa.me/${TELEFONO_CONTACTO_GENERAL.replace(/\D/g, "")}?text=${encodeURIComponent(mensajeWhatsapp)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`relative z-10 flex w-fit items-center gap-2 rounded-full border border-verde-oscuro bg-surface-container-lowest px-5 py-2 text-sm font-bold text-on-surface shadow-md transition-all duration-300 hover:bg-verde-oscuro hover:text-white ${propiedad.agente?.fotoUrl ? "-left-6 mt-2" : ""}`}
-              >
-                <Image src="/assets/images/whatsapp.svg" alt="" width={32} height={32} className="h-8 w-8" />
-                Contactar
-              </Link>
-            </div>
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-primary-green/10 text-3xl font-bold text-verde-oscuro">
+                {propiedad.agente.nombre.charAt(0).toUpperCase()}
+              </div>
+            )}
           </div>
-        )}
+          <div className="flex flex-col">
+            <p className="text-[10px] font-bold uppercase leading-0 tracking-widest text-on-surface-variant">Agente</p>
+            <p className="text-lg font-bold text-on-surface">{propiedad.agente.nombre}</p>
+            <Link
+              href={`https://wa.me/${TELEFONO_CONTACTO_GENERAL.replace(/\D/g, "")}?text=${encodeURIComponent(mensajeWhatsapp)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-10 -left-6 mt-2 flex w-fit items-center gap-2 rounded-full border border-verde-oscuro bg-surface-container-lowest px-5 py-2 text-sm font-bold text-on-surface shadow-md transition-all duration-300 hover:bg-verde-oscuro hover:text-white"
+            >
+              <Image src="/assets/images/whatsapp.svg" alt="" width={32} height={32} className="h-8 w-8" />
+              Contactar
+            </Link>
+          </div>
+        </div>
       </div>
 
     </article>

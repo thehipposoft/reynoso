@@ -26,5 +26,5 @@ export interface OdooPropiedad {
   fotoPortada: string | null;
   fotos: OdooPropiedadFoto[];
   responsableNombre: string | null;
-  agente: Agente | null;
+  agente: Agente;
 }
