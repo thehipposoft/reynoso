@@ -5,6 +5,7 @@ import { formatPrecio, formatLabel, operacionDesdeEstado, parsePositiveNumber } 
 import { esInversionEnPozo } from "@/lib/propiedades/filtros";
 import { TELEFONO_CONTACTO_GENERAL } from "@/lib/propiedades/agentes";
 import { GaleriaPropiedad } from "./GaleriaPropiedad";
+import { HerramientasAdmin } from "./HerramientasAdmin";
 
 interface Props {
   propiedad: OdooPropiedad;
@@ -42,6 +43,23 @@ export const SinglePropiedad = ({ propiedad }: Props) => {
     propiedad.superficieTotal && { label: "Superficie", value: `${propiedad.superficieTotal} m²` },
     propiedad.superficieCubierta && { label: "Sup. cubierta", value: `${propiedad.superficieCubierta} m²` },
   ].filter(Boolean) as StatProps[];
+
+  // Texto listo para pegar en una publicación de Facebook (botón admin).
+  const encabezado = [operacion, propiedad.tipoPropiedad && formatLabel(propiedad.tipoPropiedad)]
+    .filter(Boolean)
+    .join(" · ");
+  const ubicacion = [propiedad.direccion, propiedad.zona].filter(Boolean).join(", ");
+  const textoPublicacion = [
+    [
+      propiedad.nombre,
+      encabezado && encabezado.toUpperCase(),
+      precioFormateado && `Precio: ${precioFormateado}`,
+    ].filter(Boolean).join("\n"),
+    stats.length > 0 && stats.map((s) => `- ${s.label}: ${s.value}`).join("\n"),
+    ubicacion && `Ubicación: ${ubicacion}`,
+    propiedad.descripcion?.trim(),
+    `Más info: ${urlPropiedad}\nConsultas por WhatsApp: ${TELEFONO_CONTACTO_GENERAL}`,
+  ].filter(Boolean).join("\n\n");
 
   return (
     <article className="mx-auto max-w-5xl px-6 py-16">
@@ -82,6 +100,13 @@ export const SinglePropiedad = ({ propiedad }: Props) => {
 
       {/* 3. Galería */}
       <GaleriaPropiedad imagenes={todasLasImagenes} titulo={propiedad.nombre} />
+
+      {/* Solo para el equipo (?admin=1) */}
+      <HerramientasAdmin
+        imagenes={todasLasImagenes}
+        slug={propiedad.slug}
+        textoPublicacion={textoPublicacion}
+      />
 
       {/* 4. Stats */}
       {stats.length > 0 && (
