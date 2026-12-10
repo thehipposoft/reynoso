@@ -4,6 +4,8 @@ import { Proyecto, ServiciosType } from '@/types'
 import SwiperGallery from '../SwiperGallery'
 import Galeria from '../SwiperGallery/Galeria'
 import AnimatedLink from '../commons/AnimatedLink'
+import AvanceDeObra from './AvanceDeObra'
+import CompartirMapaButton from './CompartirMapaButton'
 
 type ProyectoLayoutProps = {
   proyecto: Proyecto
@@ -188,28 +190,30 @@ const ProyectoLayout = ({proyecto}:ProyectoLayoutProps) => {
                         </div>
                     </div>
                 </div>
-                <div className='max-w-[1450px] relative mx-auto flex flex-col my-8 overflow-hidden gap-8'>
+                <div className='max-w-[1450px] relative mx-auto my-8 overflow-hidden'>
                     {proyecto.imagen_deco ? <Image src={proyecto.imagen_deco} alt='Imagen Deco' width={490} height={220} className='absolute -right-40 w-auto max-w-[490px] opacity-70' /> : <></>}
-                    <div className='flex flex-col justify-between relative w-[90vw] lg:w-[1250px] pt-12 mx-auto'>
+                    <div className='flex flex-col justify-between relative w-[90vw] lg:w-[1250px] pt-12 pb-8 mx-auto'>
                         <h4 className='font-jakarta text-4xl md:text-5xl -tracking-wider font-bold' style={{color: `${proyecto.color_primario}`}}>{proyecto.subtitulo_bicolor_primera}</h4>
                         <h4 className='font-jakarta text-4xl md:text-5xl -tracking-wider font-bold pl-12' style={{color: `${proyecto.color_secundario}`}}>{proyecto.subtitulo_bicolor_segunda}</h4>
                     </div>
-                    {
-                        proyecto.estado === "Unidades Agotadas" && proyecto.galeria.length > 0 ?
-                        <div className=''>
-                            <Galeria images={proyecto.galeria} />
-                        </div>
-                        :
-                        <></>
-                    }
-                    {
-                        proyecto.estado !== "Unidades Agotadas" && proyecto.galeria.length > 0 ?
-                        <div className='max-h-[500px]'>
-                            <SwiperGallery images={proyecto.galeria} />
-                        </div>
-                        :
-                        <></>
-                    }
+                </div>
+                {
+                    proyecto.estado === "Unidades Agotadas" && proyecto.galeria.length > 0 ?
+                    <div className='my-8'>
+                        <Galeria images={proyecto.galeria} />
+                    </div>
+                    :
+                    <></>
+                }
+                {
+                    proyecto.estado !== "Unidades Agotadas" && proyecto.galeria.length > 0 ?
+                    <div className='my-8'>
+                        <SwiperGallery images={proyecto.galeria} />
+                    </div>
+                    :
+                    <></>
+                }
+                <div className='max-w-[1450px] relative mx-auto flex flex-col my-8 gap-8'>
                     {
                         proyecto.brochure &&
                         <div className='flex justify-center items-center mt-4'>
@@ -230,47 +234,38 @@ const ProyectoLayout = ({proyecto}:ProyectoLayoutProps) => {
                             </Link>
                         </div>
                     }
+                    <AvanceDeObra proyecto={proyecto} />
                 </div>
                 <div className='h-screen hidden bg-black/30 justify-center items-center '>
                     <h2>Video</h2>
                 </div>
-                <div className={`flex lg:flex-row flex-col lg:gap-40 md:gap-12 lg:items-end md:items-center md:max-w-[1250px] w-[90vw] py-8 mx-auto md:min-h-screen ${proyecto.mapa_imagen ? 'justify-center' : 'justify-start'}`}>
-                    {
-                        proyecto.mapa_imagen &&
-                        <Image
-                            src={proyecto.mapa_imagen}
-                            alt='Mapa del desarrollo'
-                            width={525}
-                            height={800}
-                            className='max-h-[650px] lg:min-h-[500px] object-cover my-auto w-auto md:min-w-[525px]'
-                        />
-                    }
-                    <div className='md:w-[450px] flex flex-col justify-between gap-20'>
-                        <Image 
-                            src={`${proyecto.imagen_decorativa_dos ? proyecto.imagen_decorativa_dos : proyecto.imagen_deco}`} 
-                            alt='Imagen Decorativa' 
-                            width={455} 
-                            height={350} 
-                            className='hidden w-[400px] h-auto lg:block' 
-                        />
-                        <div className='flex flex-col md:gap-8 gap-6 pt-8 md:pt-0 px-4 md:px-0'>
-                            <Link
-                                href={proyecto.mapa_url}
-                                rel='noreferrer'
-                                target='_blank'
-                                className='cursor-pointer w-fit uppercase group relative bg-dark-blue tracking-[3px] text-xs text-white font-thin rounded-4xl overflow-hidden border
-                                py-5 px-8 before:w-full before:h-full hover:before:translate-y-0 before:duration-500 before:ease-out before:absolute before:bg-[#f5f5f53a] before:left-0 before:top-0 before:rounded-4xl before:translate-y-full'>
-                                
-                                <p className='relative z-10'>ver en mapa</p>
-                            </Link>
-                            <div className='flex flex-col gap-1'>
-                                <h4 className='md:text-2xl text-3xl '>Estratégicamente</h4>
-                                <h3 style={{color: `${proyecto.color_secundario}`}}>Ubicado</h3>
-                            </div>
-                            <h4 className='font-light text-xl w-3/5'>{proyecto.ubicacion}</h4>
-                        </div>
+                <div className='relative flex flex-col md:flex-row md:items-end md:justify-between gap-8 md:max-w-[1250px] w-[90vw] py-8 mx-auto'>
+                    <Image
+                        src={`${proyecto.imagen_decorativa_dos ? proyecto.imagen_decorativa_dos : proyecto.imagen_deco}`}
+                        alt='Imagen Decorativa'
+                        width={455}
+                        height={350}
+                        className='hidden absolute -z-10 right-0 top-0 w-[400px] h-auto opacity-70 lg:block'
+                    />
+                    <div className='flex flex-col gap-1'>
+                        <h4 className='md:text-2xl text-3xl '>Estratégicamente</h4>
+                        <h3 style={{color: `${proyecto.color_secundario}`}}>Ubicado</h3>
+                        {proyecto.ubicacion && <p className='font-light text-lg text-title-color/70'>{proyecto.ubicacion}.</p>}
                     </div>
+                    {proyecto.mapa_url && <CompartirMapaButton mapaUrl={proyecto.mapa_url} />}
                 </div>
+                {
+                    proyecto.mapa_embed_url &&
+                    <div className='relative left-1/2 w-screen -translate-x-1/2 h-[450px] lg:h-[600px]'>
+                        <iframe
+                            src={proyecto.mapa_embed_url}
+                            className='w-full h-full border-0'
+                            loading='lazy'
+                            referrerPolicy='no-referrer-when-downgrade'
+                            title={`Mapa de ubicación: ${proyecto.nombre}`}
+                        />
+                    </div>
+                }
             </div>
         }
     </div>

@@ -10,6 +10,16 @@ export type GaleriaImagen = {
     alt: string,
 }
 
+export type EtapasDeLaObra = {
+    preliminares: string,
+    movimiento_y_aperturas: string,
+    red_de_agua: string,
+    red_cloacal: string,
+    red_electrica: string,
+    alumbrado_publico: string,
+    calles: string,
+}
+
 type Alianza = {
     nombre: string,
     portada: any,
@@ -38,13 +48,16 @@ export type Proyecto = {
     brochure: string,
     subtitulo_bicolor_primera: string,
     subtitulo_bicolor_segunda: string,
-    mapa_imagen: string,
     mapa_url: string,
+    mapa_embed_url: string | null,
     imagen_decorativa_dos: string,
     ubicacion: string,
     estado: string,
     fecha_de_entrega?: string,
     desarrollo_alianza: Alianza,
+    avance_general: string | null,
+    ultima_actualizacion: string | null,
+    etapas_de_la_obra: EtapasDeLaObra | null,
 }
 
 export type Proyectos = {

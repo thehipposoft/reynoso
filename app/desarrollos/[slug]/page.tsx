@@ -1,5 +1,5 @@
 import { ResolvingMetadata, Metadata } from "next";
-import getAllProjects from "@/api/getAllProjects";
+import getAllProjects from "@/lib/api/getAllProjects";
 import ProyectoLayout from "@/components/Proyecto/ProyectoLayout";
 import { Proyecto } from "@/types";
 import Footer from "@/components/commons/Footer";

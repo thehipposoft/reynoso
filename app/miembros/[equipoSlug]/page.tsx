@@ -1,6 +1,6 @@
 import { ResolvingMetadata, Metadata } from "next";
 import { notFound } from "next/navigation";
-import getTeam from "@/api/getTeam";
+import getTeam from "@/lib/api/getTeam";
 import TarjetaDigital from "@/components/TarjetaDigital";
 import { Empleado } from "@/types";
 import { vCardFor } from "@/lib/contact";

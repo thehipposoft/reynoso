@@ -1,4 +1,4 @@
-import getAllProjects from "@/api/getAllProjects";
+import getAllProjects from "@/lib/api/getAllProjects";
 import Menu from "@/components/Menu";
 import Footer from "@/components/commons/Footer";
 

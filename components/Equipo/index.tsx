@@ -1,4 +1,4 @@
-import getTeam from "@/api/getTeam";
+import getTeam from "@/lib/api/getTeam";
 import EquipoLayout from "./EquipoLayout";
 
 // Miembros que solo deben verse en /miembros/[equipoSlug], no en la home.

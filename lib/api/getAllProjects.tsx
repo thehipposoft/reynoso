@@ -17,6 +17,33 @@ const toServicios = (servicios: any) =>
       }))
     : [];
 
+// Google Maps pone las coordenadas del pin en el propio link cuando apunta a
+// un lugar específico, como "!3d<lat>!4d<lng>". "mapa_url" casi siempre es un
+// link corto (maps.app.goo.gl) que no las tiene en el texto — hay que seguir
+// la redirección para llegar a la URL final que sí las trae.
+const COORDS_REGEX = /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/;
+
+async function resolveMapaEmbedUrl(mapaUrl?: string): Promise<string | null> {
+  if (!mapaUrl) return null;
+
+  try {
+    let urlConCoordenadas = mapaUrl;
+    if (!COORDS_REGEX.test(mapaUrl)) {
+      const res = await fetch(mapaUrl, { redirect: 'follow', next: { revalidate: 60 * 60 * 24 } });
+      urlConCoordenadas = res.url;
+    }
+
+    const match = urlConCoordenadas.match(COORDS_REGEX);
+    if (!match) return null;
+
+    const [, lat, lng] = match;
+    return `https://www.google.com/maps?q=${lat},${lng}&z=12&output=embed`;
+  } catch (error) {
+    console.error('resolveMapaEmbedUrl failed for', mapaUrl, error);
+    return null;
+  }
+}
+
 export default async function getAllProjects() {
   try {
     const res = await fetch(
@@ -34,7 +61,7 @@ export default async function getAllProjects() {
     const data = await res.json();
     if (!Array.isArray(data)) return [];
 
-    return data.map((proyecto: any) => ({
+    const proyectos = await Promise.all(data.map(async (proyecto: any) => ({
       id: proyecto.id,
       slug: proyecto.slug,
       imagen_banner: withVersion(proyecto.acf?.primera_seccion?.imagen_banner?.url, proyecto.acf?.primera_seccion?.imagen_banner?.filesize),
@@ -52,19 +79,27 @@ export default async function getAllProjects() {
       brochure: proyecto.acf?.segunda_seccion?.brochure,
       subtitulo_bicolor_primera: proyecto.acf?.segunda_seccion?.subtitulo_bicolor_primera,
       subtitulo_bicolor_segunda: proyecto.acf?.segunda_seccion?.subtitulo_bicolor_segunda,
-      mapa_imagen: withVersion(proyecto.acf?.tercera_seccion?.mapa_imagen?.url, proyecto.acf?.tercera_seccion?.mapa_imagen?.filesize),
       mapa_url: proyecto.acf?.tercera_seccion?.mapa_url,
+      mapa_embed_url: await resolveMapaEmbedUrl(proyecto.acf?.tercera_seccion?.mapa_url),
       imagen_decorativa_dos: withVersion(proyecto.acf?.tercera_seccion?.imagen_decorativa_dos?.url, proyecto.acf?.tercera_seccion?.imagen_decorativa_dos?.filesize),
       ubicacion: proyecto.acf?.tercera_seccion?.ubicacion,
       estado: proyecto.acf?.estado,
       fecha_de_entrega: proyecto.acf?.fecha_de_entrega,
       clasificacion: proyecto.acf?.clasificacion,
+      // Grupo "Avance de obra": todavía no está cargado en la mayoría de los
+      // desarrollos (llega como '' / null / 0 en todos sus campos) — el
+      // componente decide si hay data real para mostrar.
+      avance_general: proyecto.acf?.avance_general || null,
+      ultima_actualizacion: proyecto.acf?.ultima_actualizacion || null,
+      etapas_de_la_obra: proyecto.acf?.etapas_de_la_obra ?? null,
       desarrollo_alianza: proyecto.acf?.desarrollo_alianza && {
         ...proyecto.acf.desarrollo_alianza,
         portada: toImage(proyecto.acf.desarrollo_alianza.portada),
         galeria: toGallery(proyecto.acf.desarrollo_alianza.galeria),
       },
-    })).reverse();
+    })));
+
+    return proyectos.reverse();
   } catch (error) {
     console.error('getAllProjects unexpected error', error);
     return [];

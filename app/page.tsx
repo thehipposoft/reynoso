@@ -1,4 +1,4 @@
-import getAllProjects from "@/api/getAllProjects";
+import getAllProjects from "@/lib/api/getAllProjects";
 import Banner from "@/components/Banner/Banner";
 import Desarrollo from "@/components/Desarrollo";
 import Equipo from "@/components/Equipo";
@@ -12,10 +12,10 @@ import WhatsApp from "@/components/commons/WhatsApp";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Home | Reynoso Bienes Raíces",
+  title: "Reynoso Bienes Raíces",
   description: "Explora los mejores desarrollos inmobiliarios en Salta. Viviendas, departamentos y proyectos comerciales de calidad en Argentina.",
   openGraph: {
-    title: "Home | Reynoso Bienes Raíces",
+    title: "Reynoso Bienes Raíces",
     description: "Explora los mejores desarrollos inmobiliarios en Salta. Viviendas, departamentos y proyectos comerciales de calidad.",
     url: "https://reynosobienesraices.com.ar/",
     type: "website",

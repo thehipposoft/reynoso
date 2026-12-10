@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import ProyectosList from '@/components/Proyecto/ProyectosList'
-import getAllProjects from '@/api/getAllProjects'
+import getAllProjects from '@/lib/api/getAllProjects'
 import MenuDesarrollos from '@/components/MenuDesarrollos'
 import Menu from '@/components/Menu'
 import Footer from '@/components/commons/Footer'
