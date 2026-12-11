@@ -25,7 +25,7 @@ export const AGENTES: Agente[] = [
     {
      odooUserId: 13,
      nombre: "Carla Ceballos",
-     fotoUrl: null,
+     fotoUrl: "/assets/images/agentes/carla.webp",
    },
     {
      odooUserId: 8,
